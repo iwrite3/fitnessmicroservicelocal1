@@ -25,7 +25,7 @@ spring:
         - id: activity-service
           uri: lb://activity-service         # Assuming you still want Eureka for these
           predicates:
-            - Path=/api/activities/**
+            - Path=/api/activities,/api/activities/**
 
         - id: ai-service
           uri: lb://ai-service

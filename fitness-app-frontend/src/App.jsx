@@ -33,13 +33,16 @@ function App() {
   const dispatch = useDispatch();
   const [authReady, setAuthReady] = useState(false);
 
+
   useEffect(() => {
-    // FIX: Added 'tokenData' to the if-statement guard clause
     if (token && tokenData) {
       dispatch(setCredentials({ token, user: tokenData }));
+      localStorage.setItem('token', token); // <--- ADD THIS
+      // If you need userId for the X-User-ID header, save that too:
+      // localStorage.setItem('userId', tokenData.sub);
       setAuthReady(true);
     }
-  }, [token, tokenData, dispatch]); 
+  }, [token, tokenData, dispatch]);
 
   return (
     <Router>

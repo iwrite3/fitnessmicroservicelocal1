@@ -23,19 +23,19 @@ public class ActivityController {
 
 
     @PostMapping
-    public ResponseEntity<ActivityResponse> trackActivity(@RequestBody ActivityRequest request , @RequestHeader("X-User_ID") String userId) {
+    public ResponseEntity<ActivityResponse> trackActivity(@RequestBody ActivityRequest request , @RequestHeader("X-User-ID") String userId) {
         // Logic to save the activity using the userId already inside the JSON request
 if(userId != null)
 {
     request.setUserId(userId);
 }
-//        log.info("request came till here  path - /api/activities ");
+          log.info("request came till here  path - /api/activities ");
         return ResponseEntity.ok(activityService.trackActivity(request));
     }
 
     @GetMapping
     public ResponseEntity<List<ActivityResponse>> getUserActivities(@RequestHeader("X-User-ID") String userId) {
-
+        log.info("GET /api/activities triggered for user: {}", userId);
         return ResponseEntity.ok(activityService.getUserActivities(userId));
     }
 
